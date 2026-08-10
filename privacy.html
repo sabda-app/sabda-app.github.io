@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabda — Privacy Policy</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teachers:wght@400;700&family=Inter:wght@300;400;600&display=swap">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', -apple-system, sans-serif; color: #333; line-height: 1.7; padding: 40px 20px; max-width: 720px; margin: 0 auto; font-size: 15px; }
+        h1 { font-family: 'Teachers', sans-serif; font-size: 28px; color: #2C1810; letter-spacing: 3px; margin-bottom: 4px; }
+        h1 span { display: block; font-size: 11px; font-weight: 400; color: #999; letter-spacing: 1px; }
+        h2 { font-size: 18px; color: #2C1810; margin-top: 32px; margin-bottom: 8px; }
+        p, li { margin-bottom: 10px; }
+        ul { padding-left: 20px; }
+        .updated { font-size: 12px; color: #999; margin-bottom: 32px; }
+        a { color: #2C1810; }
+        .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #eee; font-size: 12px; color: #999; }
+    </style>
+</head>
+<body>
+    <h1>Sabda <span>Browser companion</span></h1>
+    <p class="updated">Last updated: August 8, 2026</p>
+
+    <h2>Privacy Policy</h2>
+    <p>Sabda ("the Extension") is a Chrome browser extension that provides AI-powered word definitions and translations. Your privacy matters to us. This policy explains what data we collect, how we use it, and your choices.</p>
+
+    <h2>Data We Collect</h2>
+    <p>Sabda collects and processes the minimum data necessary to provide its features:</p>
+    <ul>
+        <li>Words and text you select for lookup — sent through the Sabda proxy to Google's Gemini API to generate definitions</li>
+        <li>Surrounding sentence context (if you select more than one word) — used to provide context-aware definitions</li>
+        <li>Sentences you write in Practice mode — sent through the Sabda proxy to Google's Gemini API for grading</li>
+        <li>Companion follow-up context — when you use Ask Sabda follow-ups, up to 4 prior turns are included in the API call for continuity. This context is session-only (held in memory), never persisted to storage, and resets when you clear input or start a new topic.</li>
+        <li>A randomly generated installation ID — used solely for rate limiting (anonymous, per-install, no account). This is not linked to your identity.</li>
+    </ul>
+
+    <h2>Data We Do NOT Collect</h2>
+    <ul>
+        <li>We do not collect your name, email, or any personal information</li>
+        <li>We do not track your browsing history or the websites you visit</li>
+        <li>We do not collect analytics or usage telemetry</li>
+        <li>We do not use cookies</li>
+        <li>We do not sell or share any data with third parties</li>
+    </ul>
+
+    <h2>Data Storage</h2>
+    <ul>
+        <li>Your saved vocabulary, notes, and settings are stored locally in your browser using Chrome's built-in storage</li>
+        <li>A compact copy of your vocabulary is synced via Chrome's built-in sync (tied to your Google account) to enable cross-device access and recovery after reinstallation</li>
+        <li>If you provide your own Gemini API key, it is stored locally in your browser and sent directly to Google's API — it never passes through our servers</li>
+        <li>Reminders (both one-off task reminders and recurring habit reminders like "drink water") are stored locally in your browser. When a reminder fires, Chrome displays a native notification built from the title and message you entered. Reminder data never leaves your device, and the Extension makes no network request as part of delivering a reminder.</li>
+        <li>Trash: when you delete a task, plan, subtask, reminder, notebook, or page from the side panel, Sabda keeps a copy in a local "Trash" area inside <code>chrome.storage.local</code> for 30 days so you can restore it if the deletion was a mistake. Items older than 30 days are automatically purged the next time you open the side panel. You can also permanently delete individual trash items or empty the trash entirely at any time. Trash contents never leave your device.</li>
+        <li>Backup &amp; restore: the Settings panel lets you download a single JSON file containing every preference, word, note, task, plan, reminder, highlight, and trash entry currently stored on your device. Your Gemini API key is <strong>excluded</strong> from the backup by default — a separate checkbox must be ticked to include it. Restoring a backup merges content additively (existing records are preserved, duplicates deduplicated by id) and replaces preferences. The backup file is created and read entirely in your browser; Sabda never uploads it anywhere.</li>
+        <li>Auto-backups: as a safety net, Sabda automatically keeps a rotating ring of the 3 most recent snapshots of your content (about once a day) inside <code>chrome.storage.local</code> so you can restore from the Settings panel if something goes wrong. These snapshots <strong>exclude your Gemini API key</strong>, stay entirely on your device, and are never transmitted anywhere.</li>
+    </ul>
+
+    <h2>Proxy Server</h2>
+    <p>All AI-powered features (Define, Explain, Summarize, Translate, Ask Sabda, Practice mode grading, Word of the Day) route through the Sabda proxy at <code>https://sabda.onrender.com</code>. The proxy holds the Gemini API key server-side so you do not need your own key. The proxy:</p>
+    <ul>
+        <li>Receives the word/text you selected (or the prompt you submitted) and forwards it to Google's Gemini API</li>
+        <li>Does not log or store the words you look up or any text you send</li>
+        <li>Does not store your IP address</li>
+        <li>Uses your installation ID only for rate limiting (in-memory, resets on server restart)</li>
+        <li>Enforces rate limits: 30 lookups/day for word definitions, 5 grading calls/day for Practice mode. These are per-install (anonymous, no account required).</li>
+    </ul>
+    <p>Users who provide their own Gemini API key (BYOK) bypass the proxy entirely — calls go directly from the extension to Google's API.</p>
+
+    <h2>Practice Mode (Learn tab)</h2>
+    <p>Practice mode is part of the Learn tab's Quiz | Practice segment. When you write sentences or explanations in Practice mode, the Extension sends your text through the Sabda proxy to Google's Gemini API for grading (up to 5 grading calls/day). Nothing about these activities is logged on Sabda's servers. Your sentences and scores remain stored locally in your browser.</p>
+
+    <h2>Third-Party Services</h2>
+    <ul>
+        <li>Google Gemini API — processes word lookups, translations, summaries, explanations, Ask Sabda prompts, Practice mode grading, and Word of the Day. All calls route through the Sabda proxy (or directly if you provide your own key). Subject to <a href="https://ai.google.dev/terms" target="_blank">Google's API Terms of Service</a>.</li>
+        <li>Google Translate — the instant-translate tooltip sends the text you select directly to Google's public translate endpoint (<code>translate.googleapis.com</code>) to show a quick translation. Only the selected text and your chosen target language are sent; no identifiers accompany the request.</li>
+        <li>Free Dictionary API (<code>api.dictionaryapi.dev</code>) — when the Find Word (reverse dictionary) feature suggests candidate words, each candidate word (a single dictionary word, never your description text) is checked against this public dictionary to show a "verified" badge.</li>
+        <li>Weather (optional) — if you set a city in Settings, that city name is sent to the Sabda proxy (which queries the Open-Meteo weather service) about every 30 minutes to show current conditions on the Home tab. No city means no weather requests at all. The city is the only thing sent — no location tracking, no coordinates from your device.</li>
+        <li>Google Fonts — loads the Teachers font for display. Subject to <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.</li>
+    </ul>
+
+    <h2>Permissions</h2>
+    <p>The Extension requests the following Chrome permissions:</p>
+    <ul>
+        <li><strong>contextMenus</strong> — to add right-click items for saving selected text to Notes, sending it to the Companion, explaining it, saving a page to Sabmarks, or opening a PDF in the reader</li>
+        <li><strong>storage</strong> — to save your vocabulary, notes, tasks, reminders, and settings locally</li>
+        <li><strong>scripting</strong> — to inject the word selection popup on webpages and extract page text for Read Aloud</li>
+        <li><strong>notifications</strong> — to show a notification when a word is saved via right-click, and to deliver scheduled reminders and focus-timer alerts you set up</li>
+        <li><strong>alarms</strong> — to schedule reminders and focus timers (local only; no network use)</li>
+        <li><strong>activeTab</strong> — to read selected text on the current page when you use the keyboard shortcut or Read Aloud</li>
+        <li><strong>sidePanel</strong> — the Extension's main interface is a Chrome side panel</li>
+        <li><strong>tabs</strong> — to open the built-in PDF reader, focus the right tab when you resume a focus session, and detect when the active tab is a PDF for Read Aloud</li>
+        <li><strong>offscreen</strong> — to play focus and ambient sounds in the background via an offscreen audio document</li>
+        <li><strong>topSites</strong> — only used when the opt-in new-tab dashboard is enabled, to show your most-visited sites. This data is read locally from Chrome and never leaves your device.</li>
+        <li><strong>bookmarks</strong> — only used when the opt-in new-tab dashboard is enabled, to display your bookmarks. This data is read locally from Chrome and never leaves your device.</li>
+        <li><strong>favicon</strong> — to show site icons next to bookmarks and shortcuts, served from Chrome's local cache (no network request)</li>
+    </ul>
+    <p>The Extension runs a content script on all pages to enable the word selection and popup features. It only activates when you select text — it does not read or monitor page content otherwise.</p>
+
+    <h2>Your Choices</h2>
+    <ul>
+        <li>You can use the Extension without any account or API key</li>
+        <li>You can delete your saved vocabulary at any time from the Extension popup</li>
+        <li>You can export your vocabulary as JSON, CSV, or PDF before uninstalling</li>
+        <li>You can uninstall the Extension at any time to remove all local data</li>
+        <li>You can provide your own Gemini API key to bypass our proxy server entirely</li>
+    </ul>
+
+    <h2>New-Tab Dashboard</h2>
+    <ul>
+        <li>The Sabda new-tab dashboard is <strong>opt-in</strong>. It is off by default. You enable it from the Sabda Control Panel under "New Tab".</li>
+        <li>When enabled, opening a new tab renders a Sabda-branded page that reads your locally-stored tasks, notes, saved words, and Chrome's most-visited sites (via Chrome's <code>topSites</code> API, which is local-only).</li>
+        <li>The dashboard makes <strong>zero outbound network requests</strong> on load. It does not contact Gemini, any proxy, weather service, news feed, tracking server, or favicon service.</li>
+        <li>The only time the dashboard triggers a network call is when you explicitly submit a prompt in the Ask-Sabda input — and even then, the call happens inside the side panel, not the dashboard page itself.</li>
+        <li>You can turn the dashboard off at any time from the Control Panel. Your local data is never changed by this feature.</li>
+    </ul>
+
+    <h2>Later — Link Previews</h2>
+    <p>The Later tab lets you save articles, videos, books, movies, and podcasts to come back to. When you save an item with a URL, Sabda fetches that page once to enrich the saved card with a title, favicon, preview image (Open Graph image), and short description.</p>
+    <ul>
+        <li>The fetch goes <strong>directly from your browser to the page you saved</strong>. It does not route through the Sabda proxy server, and Sabda's servers never see the URLs you save.</li>
+        <li>The fetch uses <code>credentials: 'omit'</code>, so cookies for the target site are not sent.</li>
+        <li>No analytics, telemetry, or logs of saved URLs are produced. The fetched data is written only to the matching item record in <code>chrome.storage.local</code>.</li>
+        <li>Stored fields are bounded: title (up to 280 characters), favicon URL, Open Graph description (up to 500 characters), and a thumbnail URL. The page's full HTML is read once for parsing and then discarded.</li>
+        <li>The fetch is on by default. You can turn it off at any time from the Control Panel under <em>Settings → Privacy → "Fetch link previews for Later items"</em>. With the toggle off, Sabda makes <strong>zero</strong> outbound network requests for Later saves; cards render with only the title and hostname you provided.</li>
+    </ul>
+
+    <h2>Children's Privacy</h2>
+    <p>Sabda is not directed at children under 13. We do not knowingly collect data from children.</p>
+
+    <h2>Changes to This Policy</h2>
+    <p>We may update this policy from time to time. Changes will be posted on this page with an updated date.</p>
+
+    <h2>Contact</h2>
+    <p>If you have questions about this privacy policy, contact us at: <a href="mailto:sabda.support@gmail.com">sabda.support@gmail.com</a></p>
+
+    <div class="footer">Sabda — Browser companion &copy; 2026</div>
+</body>
+</html>
