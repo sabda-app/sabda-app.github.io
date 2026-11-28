@@ -89,9 +89,6 @@
         <li><strong>sidePanel</strong> — the Extension's main interface is a Chrome side panel</li>
         <li><strong>tabs</strong> — to open the built-in PDF reader, focus the right tab when you resume a focus session, and detect when the active tab is a PDF for Read Aloud</li>
         <li><strong>offscreen</strong> — to play focus and ambient sounds in the background via an offscreen audio document</li>
-        <li><strong>topSites</strong> — only used when the opt-in new-tab dashboard is enabled, to show your most-visited sites. This data is read locally from Chrome and never leaves your device.</li>
-        <li><strong>bookmarks</strong> — only used when the opt-in new-tab dashboard is enabled, to display your bookmarks. This data is read locally from Chrome and never leaves your device.</li>
-        <li><strong>favicon</strong> — to show site icons next to bookmarks and shortcuts, served from Chrome's local cache (no network request)</li>
     </ul>
     <p>The Extension runs a content script on all pages to enable the word selection and popup features. It only activates when you select text — it does not read or monitor page content otherwise.</p>
 
@@ -104,13 +101,13 @@
         <li>You can provide your own Gemini API key to bypass our proxy server entirely</li>
     </ul>
 
-    <h2>New-Tab Dashboard</h2>
+    <h2>Dashboard</h2>
     <ul>
-        <li>The Sabda new-tab dashboard is <strong>opt-in</strong>. It is off by default. You enable it from the Sabda Control Panel under "New Tab".</li>
-        <li>When enabled, opening a new tab renders a Sabda-branded page that reads your locally-stored tasks, notes, saved words, and Chrome's most-visited sites (via Chrome's <code>topSites</code> API, which is local-only).</li>
+        <li>Sabda does <strong>not</strong> replace or change your browser's new-tab page, homepage or search engine. The dashboard opens in an ordinary tab only when you click its button in the Sabda side panel or toolbar popup.</li>
+        <li>The dashboard reads only your locally-stored tasks, notes, saved words, focus history and settings. It does not read your browsing history, most-visited sites or bookmarks.</li>
         <li>The dashboard makes <strong>zero outbound network requests</strong> on load. It does not contact Gemini, any proxy, weather service, news feed, tracking server, or favicon service.</li>
         <li>The only time the dashboard triggers a network call is when you explicitly submit a prompt in the Ask-Sabda input — and even then, the call happens inside the side panel, not the dashboard page itself.</li>
-        <li>You can turn the dashboard off at any time from the Control Panel. Your local data is never changed by this feature.</li>
+        <li>Opening or closing the dashboard never changes your local data.</li>
     </ul>
 
     <h2>Sabmarks (Later) — Link Previews</h2>
@@ -120,7 +117,7 @@
         <li>The fetch uses <code>credentials: 'omit'</code>, so cookies for the target site are not sent.</li>
         <li>No analytics, telemetry, or logs of saved URLs are produced. The fetched data is written only to the matching item record in <code>chrome.storage.local</code>.</li>
         <li>Stored fields are bounded: title (up to 280 characters), favicon URL, Open Graph description (up to 500 characters), and a thumbnail URL. The page's full HTML is read once for parsing and then discarded.</li>
-        <li>The fetch is on by default. You can turn it off at any time from the Control Panel under <em>Settings → Privacy → "Fetch link previews for Later items"</em>. With the toggle off, Sabda makes <strong>zero</strong> outbound network requests for Later saves; cards render with only the title and hostname you provided.</li>
+        <li>The fetch is <strong>off by default</strong>. You can turn it on or off at any time from the settings (gear) menu in the Sabmarks tab: <em>"Fetch link previews"</em>. With the toggle off, Sabda makes <strong>zero</strong> outbound network requests for Later saves; cards render with only the title and hostname you provided.</li>
     </ul>
 
     <h2>Children's Privacy</h2>
