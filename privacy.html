@@ -47,7 +47,6 @@
     <h2>Data Storage</h2>
     <ul>
         <li>Your saved vocabulary, notes, and settings are stored locally in your browser using Chrome's built-in storage</li>
-        <li>A compact copy of your vocabulary is synced via Chrome's built-in sync (tied to your Google account) to enable cross-device access and recovery after reinstallation</li>
         <li>If you provide your own Gemini API key, it is stored locally in your browser and sent directly to Google's API — it never passes through our servers</li>
         <li>Reminders (both one-off task reminders and recurring habit reminders like "drink water") are stored locally in your browser. When a reminder fires, Chrome displays a native notification built from the title and message you entered. Reminder data never leaves your device, and the Extension makes no network request as part of delivering a reminder.</li>
         <li>Trash: when you delete a task, plan, subtask, reminder, notebook, or page from the side panel, Sabda keeps a copy in a local "Trash" area inside <code>chrome.storage.local</code> for 30 days so you can restore it if the deletion was a mistake. Items older than 30 days are automatically purged the next time you open the side panel. You can also permanently delete individual trash items or empty the trash entirely at any time. Trash contents never leave your device.</li>
@@ -114,8 +113,8 @@
         <li>You can turn the dashboard off at any time from the Control Panel. Your local data is never changed by this feature.</li>
     </ul>
 
-    <h2>Later — Link Previews</h2>
-    <p>The Later tab lets you save articles, videos, books, movies, and podcasts to come back to. When you save an item with a URL, Sabda fetches that page once to enrich the saved card with a title, favicon, preview image (Open Graph image), and short description.</p>
+    <h2>Sabmarks (Later) — Link Previews</h2>
+    <p>The Sabmarks tab lets you save articles, videos, books, movies, and podcasts to come back to. When you save an item with a URL, Sabda fetches that page once to enrich the saved card with a title, favicon, preview image (Open Graph image), and short description.</p>
     <ul>
         <li>The fetch goes <strong>directly from your browser to the page you saved</strong>. It does not route through the Sabda proxy server, and Sabda's servers never see the URLs you save.</li>
         <li>The fetch uses <code>credentials: 'omit'</code>, so cookies for the target site are not sent.</li>
