@@ -20,7 +20,7 @@
 </head>
 <body>
     <h1>Sabda <span>Browser companion</span></h1>
-    <p class="updated">Last updated: August 8, 2026</p>
+    <p class="updated">Last updated: December 7, 2026</p>
 
     <h2>Privacy Policy</h2>
     <p>Sabda ("the Extension") is a Chrome browser extension that provides AI-powered word definitions and translations. Your privacy matters to us. This policy explains what data we collect, how we use it, and your choices.</p>
@@ -31,6 +31,7 @@
         <li>Words and text you select for lookup — sent through the Sabda proxy to Google's Gemini API to generate definitions</li>
         <li>Surrounding sentence context (if you select more than one word) — used to provide context-aware definitions</li>
         <li>Sentences you write in Practice mode — sent through the Sabda proxy to Google's Gemini API for grading</li>
+        <li>Text you type or paste into Companion's Write mode (for example to fix grammar, change tone, draft an email, summarize meeting notes, make flashcards, outline, or find rhymes) — sent through the Sabda proxy to Google's Gemini API only when you press Run, together with the tool and options you picked. The result is shown to you and is saved only where you choose (Notes, Tasks, or Learn), locally in your browser.</li>
         <li>Companion follow-up context — when you use Ask Sabda follow-ups, up to 4 prior turns are included in the API call for continuity. This context is session-only (held in memory), never persisted to storage, and resets when you clear input or start a new topic.</li>
         <li>A randomly generated installation ID — used solely for rate limiting (anonymous, per-install, no account). This is not linked to your identity.</li>
     </ul>
@@ -55,22 +56,22 @@
     </ul>
 
     <h2>Proxy Server</h2>
-    <p>All AI-powered features (Define, Explain, Summarize, Translate, Ask Sabda, Practice mode grading, Word of the Day) route through the Sabda proxy at <code>https://sabda.onrender.com</code>. The proxy holds the Gemini API key server-side so you do not need your own key. The proxy:</p>
+    <p>All AI-powered features (Define, Explain, Summarize, Translate, Ask Sabda, Write mode, Practice mode grading, Word of the Day) route through the Sabda proxy at <code>https://sabda.onrender.com</code>. The proxy holds the Gemini API key server-side so you do not need your own key. The proxy:</p>
     <ul>
-        <li>Receives the word/text you selected (or the prompt you submitted) and forwards it to Google's Gemini API</li>
+        <li>Receives the word/text you selected, the text you wrote in Write mode, or the prompt you submitted, and forwards it to Google's Gemini API</li>
         <li>Does not log or store the words you look up or any text you send</li>
         <li>Does not store your IP address</li>
         <li>Uses your installation ID only for rate limiting (in-memory, resets on server restart)</li>
-        <li>Enforces rate limits: 30 lookups/day for word definitions, 5 grading calls/day for Practice mode. These are per-install (anonymous, no account required).</li>
+        <li>Enforces rate limits: 30 lookups/day for word definitions, 30 Write mode actions/day, 5 grading calls/day for Practice mode. These are per-install (anonymous, no account required).</li>
     </ul>
-    <p>Users who provide their own Gemini API key (BYOK) bypass the proxy entirely — calls go directly from the extension to Google's API.</p>
+    <p>Users who provide their own Gemini API key (BYOK) bypass the proxy for AI calls — your text goes directly from the extension to Google's API. For Write mode, the extension first asks the proxy for that tool's instructions; this request contains only the tool name, the options you picked, and your installation ID — <strong>never your text</strong>.</p>
 
     <h2>Practice Mode (Learn tab)</h2>
     <p>Practice mode is part of the Learn tab's Quiz | Practice segment. When you write sentences or explanations in Practice mode, the Extension sends your text through the Sabda proxy to Google's Gemini API for grading (up to 5 grading calls/day). Nothing about these activities is logged on Sabda's servers. Your sentences and scores remain stored locally in your browser.</p>
 
     <h2>Third-Party Services</h2>
     <ul>
-        <li>Google Gemini API — processes word lookups, translations, summaries, explanations, Ask Sabda prompts, Practice mode grading, and Word of the Day. All calls route through the Sabda proxy (or directly if you provide your own key). Subject to <a href="https://ai.google.dev/terms" target="_blank">Google's API Terms of Service</a>.</li>
+        <li>Google Gemini API — processes word lookups, translations, summaries, explanations, Ask Sabda prompts, Write mode text, Practice mode grading, and Word of the Day. All calls route through the Sabda proxy (or directly if you provide your own key). Subject to <a href="https://ai.google.dev/terms" target="_blank">Google's API Terms of Service</a>.</li>
         <li>Google Translate — the instant-translate tooltip sends the text you select directly to Google's public translate endpoint (<code>translate.googleapis.com</code>) to show a quick translation. Only the selected text and your chosen target language are sent; no identifiers accompany the request.</li>
         <li>Free Dictionary API (<code>api.dictionaryapi.dev</code>) — when the Find Word (reverse dictionary) feature suggests candidate words, each candidate word (a single dictionary word, never your description text) is checked against this public dictionary to show a "verified" badge.</li>
         <li>Weather (optional) — if you set a city in Settings, that city name is sent to the Sabda proxy (which queries the Open-Meteo weather service) about every 30 minutes to show current conditions on the Home tab. No city means no weather requests at all. The city is the only thing sent — no location tracking, no coordinates from your device.</li>
